@@ -1,0 +1,82 @@
+﻿@model Equipment_Rental.Data.Models.Request
+
+@{
+    ViewData["Title"] = "Детайли за заявка";
+}
+
+<div class="detail-card">
+    <h2>Детайли за заявка</h2>
+
+    <dl class="detail-list">
+        <dt>Потребител</dt>
+        <dd>@Model.User.FirstName @Model.User.LastName (@Model.User.Username)</dd>
+
+        <dt>Начална дата</dt>
+        <dd>@Model.StartDate.ToString("dd.MM.yyyy")</dd>
+
+        <dt>Крайна дата</dt>
+        <dd>@Model.EndDate.ToString("dd.MM.yyyy")</dd>
+
+        <dt>Коментар</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Comment) ? "—" : Model.Comment)</dd>
+
+        <dt>Статус</dt>
+        <dd>
+            <span class="badge @(Model.Status == "В изчакване" ? "badge-pending" :
+                                                                    Model.Status == "Одобрена" ? "badge-approved" :
+                                                                                                     "badge-rejected")">
+                @Model.Status
+            </span>
+        </dd>
+    </dl>
+
+    <h3 style="margin-bottom:0.75rem">Артикули</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Оборудване</th>
+                <th>Количество</th>
+                <th>Състояние</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var er in Model.EquipmentRequests)
+            {
+                <tr>
+                    <td>@er.Equipment.Name</td>
+                    <td>@er.Quantity бр.</td>
+                    <td>@er.Equipment.Condition</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Status actions -->
+    <div class="form-actions" style="margin-top:1.5rem">
+        @if (Model.Status != "Одобрена")
+        {
+            <form method="post" asp-action="Approve" asp-route-id="@Model.Id">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-primary btn-approve">Одобри</button>
+            </form>
+        }
+
+        @if (Model.Status != "Отказана")
+        {
+            <form method="post" asp-action="Reject" asp-route-id="@Model.Id">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-danger">Откажи</button>
+            </form>
+        }
+
+        @if (Model.Status != "В изчакване")
+        {
+            <form method="post" asp-action="SetPending" asp-route-id="@Model.Id">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-secondary">В изчакване</button>
+            </form>
+        }
+
+        <a asp-action="Index" class="btn-secondary">Назад</a>
+    </div>
+</div>

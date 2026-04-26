@@ -1,0 +1,74 @@
+﻿@model Equipment_Rental.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрация — Equipment Rental</title>
+    <link rel="stylesheet" href="~/css/auth.css" />
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-card">
+            <h1 class="auth-title">Equipment Rental</h1>
+            <p class="auth-subtitle">Създайте нов профил</p>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert-error">
+                    @Html.ValidationSummary(false)
+                </div>
+            }
+
+            <form method="post" asp-action="Register" asp-controller="Accounts">
+                @Html.AntiForgeryToken()
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="FirstName">Собствено име</label>
+                        <input asp-for="FirstName" class="form-input" placeholder="Иван" />
+                        <span asp-validation-for="FirstName" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="LastName">Фамилия</label>
+                        <input asp-for="LastName" class="form-input" placeholder="Иванов" />
+                        <span asp-validation-for="LastName" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Username">Потребителско име</label>
+                    <input asp-for="Username" class="form-input" placeholder="ivan123" />
+                    <span asp-validation-for="Username" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">Парола</label>
+                    <input asp-for="Password" class="form-input" placeholder="Минимум 6 символа" />
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword">Потвърди паролата</label>
+                    <input asp-for="ConfirmPassword" class="form-input" placeholder="Повторете паролата" />
+                    <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn-primary">Регистрация</button>
+            </form>
+
+            <p class="auth-switch">
+                Вече имате профил?
+                <a asp-action="Login" asp-controller="Accounts">Влезте тук</a>
+            </p>
+        </div>
+    </main>
+</body>
+</html>

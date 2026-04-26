@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Equipment Rental</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="layout-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-title">Equipment Rental</div>
+                <div class="sidebar-logo-sub">Management System</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index">
+                        <span class="nav-icon">▪</span> Табло
+                    </a>
+                    <a asp-controller="Accounts" asp-action="Index">
+                        <span class="nav-icon">▪</span> Потребители
+                    </a>
+                    <a asp-controller="Equipments" asp-action="Index">
+                        <span class="nav-icon">▪</span> Оборудване
+                    </a>
+                    <a asp-controller="Requests" asp-action="Index">
+                        <span class="nav-icon">▪</span> Заявки
+                    </a>
+                }
+                else if (User.IsInRole("User"))
+                {
+                    <a asp-controller="Home" asp-action="Index">
+                        <span class="nav-icon">▪</span> Оборудване
+                    </a>
+                    <a asp-controller="Home" asp-action="MyRequests">
+                        <span class="nav-icon">▪</span> Моите заявки
+                    </a>
+                    <a asp-controller="Home" asp-action="CreateRequest">
+                        <span class="nav-icon">▪</span> Нова заявка
+                    </a>
+                }
+            </nav>
+
+            <div class="sidebar-footer">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="sidebar-user">
+                        Влезли като
+                        <strong>@User.Identity.Name</strong>
+                    </div>
+                    <a asp-controller="Accounts" asp-action="Logout" class="btn-danger"
+                           style="width:100%; text-align:center; display:block; font-size:0.8rem; padding:0.5rem;">
+                        Изход
+                    </a>
+                }
+            </div>
+        </aside>
+
+        <!-- Page content -->
+        <main class="main-content">
+            @RenderBody()
+        </main>
+
+    </div>
+</body>
+</html>

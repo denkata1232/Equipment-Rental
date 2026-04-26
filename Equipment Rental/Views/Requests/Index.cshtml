@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Equipment_Rental.Data.Models.Request>
+
+@{
+    ViewData["Title"] = "Управление на заявки";
+}
+
+<div class="page-header">
+    <h2>Всички заявки</h2>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="empty-message">Няма подадени заявки.</p>
+}
+else
+{
+    @foreach (var request in Model)
+    {
+        <div class="request-card">
+            <div class="request-header">
+                <div>
+                    <span class="request-dates">
+                        @request.StartDate.ToString("dd.MM.yyyy") — @request.EndDate.ToString("dd.MM.yyyy")
+                    </span>
+                    <span class="text-muted" style="margin-left:1rem">
+                        Потребител: <strong>@request.User.FirstName @request.User.LastName</strong> (@request.User.Username)
+                    </span>
+                    @if (!string.IsNullOrWhiteSpace(request.Comment))
+                    {
+                        <p class="request-comment">@request.Comment</p>
+                    }
+                </div>
+
+                <span class="badge @(request.Status == "В изчакване" ? "badge-pending" :
+                                                                                request.Status == "Одобрена" ? "badge-approved" :
+                                                                                                                   "badge-rejected")">
+                    @request.Status
+                </span>
+            </div>
+
+            <!-- Equipment items -->
+            <table class="data-table" style="margin-top:0.75rem">
+                <thead>
+                    <tr>
+                        <th>Оборудване</th>
+                        <th>Количество</th>
+                        <th>Състояние</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var er in request.EquipmentRequests)
+                    {
+                        <tr>
+                            <td>@er.Equipment.Name</td>
+                            <td>@er.Quantity бр.</td>
+                            <td>@er.Equipment.Condition</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Status action buttons -->
+            <div class="form-actions" style="margin-top:0.75rem">
+                @if (request.Status != "Одобрена")
+                {
+                    <form method="post" asp-action="Approve" asp-route-id="@request.Id">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-sm btn-approve">Одобри</button>
+                    </form>
+                }
+
+                @if (request.Status != "Отказана")
+                {
+                    <form method="post" asp-action="Reject" asp-route-id="@request.Id">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-sm btn-danger">Откажи</button>
+                    </form>
+                }
+
+                @if (request.Status != "В изчакване")
+                {
+                    <form method="post" asp-action="SetPending" asp-route-id="@request.Id">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-sm btn-pending">В изчакване</button>
+                    </form>
+                }
+
+                <a asp-action="Details" asp-route-id="@request.Id" class="btn-sm btn-info">Детайли</a>
+            </div>
+        </div>
+    }
+}

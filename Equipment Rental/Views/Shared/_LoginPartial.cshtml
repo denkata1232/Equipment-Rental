@@ -1,0 +1,15 @@
+﻿@* Views/Shared/_LoginPartial.cshtml *@
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <span>Здравей, @User.Identity.Name   </span>
+    <a asp-controller="Accounts" asp-action="Logout">Изход</a>
+}
+else
+{
+    <a asp-controller="Accounts" asp-action="Login">Вход</a>
+    <p>   </p>
+    <a asp-controller="Accounts" asp-action="Register">Регистрация</a>
+}
+
+

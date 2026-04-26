@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Equipment_Rental.Data.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Оборудване";
+}
+
+<div class="page-header">
+    <h2>Налично оборудване</h2>
+    <a asp-action="CreateRequest" class="btn-primary">+ Нова заявка</a>
+</div>
+
+<!-- Search form -->
+<form method="get" asp-action="Index" class="search-form">
+    <input type="text"
+           name="search"
+           value="@ViewBag.Search"
+           class="form-input"
+           placeholder="Търсете по име..." />
+    <button type="submit" class="btn-primary">Търси</button>
+    @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string))
+    {
+        <a asp-action="Index" class="btn-secondary">Изчисти</a>
+    }
+</form>
+
+@if (!Model.Any())
+{
+    <p class="empty-message">Няма намерено оборудване.</p>
+}
+else
+{
+    <div class="equipment-grid">
+        @foreach (var item in Model)
+        {
+            <div class="equipment-card">
+                @if (!string.IsNullOrWhiteSpace(item.PhotoUrl))
+                {
+                    <img src="@item.PhotoUrl" alt="@item.Name" class="equipment-img" />
+                }
+                else
+                {
+                    <div class="equipment-img-placeholder">Няма снимка</div>
+                }
+
+                <div class="equipment-info">
+                    <h3 class="equipment-name">@item.Name</h3>
+                    <p class="equipment-desc">@item.Description</p>
+
+                    <div class="equipment-meta">
+                        <span class="badge badge-user">@item.Condition</span>
+                        <span class="equipment-qty">Налично: @item.AvailableQuantity бр.</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

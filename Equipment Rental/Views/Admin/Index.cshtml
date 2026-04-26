@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Администраторски панел";
+}
+
+<h2>Администраторски панел</h2>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-number">@ViewBag.UserCount</div>
+        <div class="stat-label">Потребители</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">@ViewBag.EquipmentCount</div>
+        <div class="stat-label">Артикули оборудване</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">@ViewBag.RequestCount</div>
+        <div class="stat-label">Общо заявки</div>
+    </div>
+
+    <div class="stat-card stat-card--pending">
+        <div class="stat-number">@ViewBag.PendingCount</div>
+        <div class="stat-label">Заявки в изчакване</div>
+    </div>
+</div>
+
+<div class="admin-links">
+    <a asp-controller="Accounts" asp-action="Index" class="btn-primary">Управление на потребители</a>
+    <a asp-controller="Equipments" asp-action="Index" class="btn-primary">Управление на оборудване</a>
+    <a asp-controller="Requests" asp-action="Index" class="btn-primary">Управление на заявки</a>
+</div>

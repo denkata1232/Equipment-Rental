@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Equipment_Rental.Data.Models.Request>
+
+@{
+    ViewData["Title"] = "Моите заявки";
+}
+
+<div class="page-header">
+    <h2>Моите заявки</h2>
+    <a asp-action="CreateRequest" class="btn-primary">+ Нова заявка</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert-error">@TempData["Error"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="empty-message">Нямате подадени заявки.</p>
+}
+else
+{
+    @foreach (var request in Model)
+    {
+        <div class="request-card">
+            <div class="request-header">
+                <div>
+                    <span class="request-dates">
+                        @request.StartDate.ToString("dd.MM.yyyy") — @request.EndDate.ToString("dd.MM.yyyy")
+                    </span>
+                    @if (!string.IsNullOrWhiteSpace(request.Comment))
+                    {
+                        <p class="request-comment">@request.Comment</p>
+                    }
+                </div>
+
+                <span class="badge @(request.Status == "В изчакване" ? "badge-pending" :
+                                                                                request.Status == "Одобрена" ? "badge-approved" :
+                                                                                                                   "badge-rejected")">
+                    @request.Status
+                </span>
+            </div>
+
+            <!-- Equipment items in this request -->
+            <table class="data-table" style="margin-top:0.75rem">
+                <thead>
+                    <tr>
+                        <th>Оборудване</th>
+                        <th>Количество</th>
+                        <th>Състояние</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var er in request.EquipmentRequests)
+                    {
+                        <tr>
+                            <td>@er.Equipment.Name</td>
+                            <td>@er.Quantity бр.</td>
+                            <td>@er.Equipment.Condition</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Only show delete for pending requests -->
+            @if (request.Status == "В изчакване")
+            {
+                <form method="post"
+                      asp-action="DeleteRequest"
+                      asp-route-id="@request.Id"
+                      style="margin-top:0.75rem"
+                      onsubmit="return confirm('Сигурни ли сте?')">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-sm btn-danger">Изтрий заявката</button>
+                </form>
+            }
+        </div>
+    }
+}
